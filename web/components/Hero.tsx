@@ -40,6 +40,10 @@ export function Hero() {
   const { hero } = landingCopy;
   const lines = hero.headline.split("\n");
   const prompts = hero.prompts?.length ? hero.prompts : [hero.prompt];
+  const eyebrow =
+    "eyebrow" in hero && typeof hero.eyebrow === "string" ? hero.eyebrow : undefined;
+  const metricLine =
+    "metricLine" in hero && typeof hero.metricLine === "string" ? hero.metricLine : undefined;
   const [activePrompt, setActivePrompt] = useState(0);
 
   useEffect(() => {
@@ -66,9 +70,9 @@ export function Hero() {
       <div className="hero-core-glow" />
 
       <div className="relative mx-auto max-w-[980px] text-center">
-        {"eyebrow" in hero && hero.eyebrow ? (
+        {eyebrow ? (
           <p className="mb-5 inline-flex items-center rounded-full border border-borderStrong bg-white/[0.04] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-muted sm:text-sm">
-            {hero.eyebrow}
+            {eyebrow}
           </p>
         ) : null}
 
@@ -93,8 +97,8 @@ export function Hero() {
           </Link>
         </div>
 
-        {"metricLine" in hero && hero.metricLine ? (
-          <p className="mt-7 text-sm text-muted2">{hero.metricLine}</p>
+        {metricLine ? (
+          <p className="mt-7 text-sm text-muted2">{metricLine}</p>
         ) : null}
 
         <div className="relative mx-auto mt-11 max-w-3xl">
